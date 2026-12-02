@@ -238,6 +238,40 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 @media(max-width:720px){
 .container{width:calc(100% - 28px)}.nav{flex-direction:column;align-items:flex-start;gap:4px}.navlinks{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.navlinks a{font-size:clamp(.72rem,3.4vw,.9rem);text-align:center;display:flex;align-items:center;justify-content:center;min-height:44px}.hero-shell{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(2rem,10vw,4rem);overflow-wrap:anywhere}.hero .subtitle{font-size:1.12rem}.hero .text{font-size:.96rem}.hero-photo{width:min(100%,280px)}.photo-badge{width:min(100%,280px);text-align:center}.section h2{font-size:clamp(1.8rem,7vw,2.5rem)}.panel{padding:18px}.contact-item{padding:12px}.contact-item a,.contact-item div{font-size:.94rem}.social-link{gap:9px;min-height:44px}.social-link .social-icon{flex-basis:34px}.project-thumb{aspect-ratio:16/10}.project-thumb img[src*="petslink"]{object-fit:contain}.project-links a{min-height:44px}.tech-logo{font-size:.75rem;overflow-wrap:anywhere}.tech-logo img{max-width:100%}.hero-cta{margin-top:20px}section[id]{scroll-margin-top:125px}}
 @media(max-width:360px){.container{width:calc(100% - 20px)}.hero-shell,.panel,.project-body{padding:14px}.tech-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-item{padding:10px}.eyebrow{letter-spacing:.12em}.social-link .social-text{font-size:.85rem}.hero-meta{gap:6px}}
+
+/* Scroll and profile visual enhancements */
+.reveal-on-scroll{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+.reveal-on-scroll.in-view{opacity:1;transform:none}
+.profile-panel{position:relative;overflow:hidden;min-height:100%}
+.profile-panel:before{content:"";position:absolute;inset:auto -60px -90px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(159,122,234,.28), transparent 68%);pointer-events:none}
+.profile-visual{position:relative;margin-top:22px;min-height:220px;border:1px solid rgba(255,255,255,.07);border-radius:24px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));overflow:hidden;isolation:isolate}
+.profile-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,.035), transparent 30%, transparent 70%, rgba(255,255,255,.02));pointer-events:none}
+.profile-visual:after{content:"";position:absolute;inset:-120% 0 auto 0;height:45%;background:linear-gradient(180deg, rgba(192,132,252,0), rgba(192,132,252,.14), rgba(192,132,252,0));animation:scanMove 7s linear infinite;pointer-events:none}
+.visual-glow{position:absolute;border-radius:50%;filter:blur(14px);opacity:.8;pointer-events:none}
+.visual-glow.one{width:120px;height:120px;background:rgba(124,58,237,.22);left:18px;top:18px;animation:floatSlow 5s ease-in-out infinite}
+.visual-glow.two{width:150px;height:150px;background:rgba(236,72,153,.12);right:16px;bottom:18px;animation:floatSlow 6.5s ease-in-out infinite reverse}
+.visual-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);background-size:24px 24px;mask-image:linear-gradient(to bottom, rgba(0,0,0,.28), transparent 88%)}
+.profile-orbit{position:absolute;right:24px;top:18px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(255,255,255,.09)}
+.profile-orbit:before,.profile-orbit:after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(159,122,234,.18)}
+.profile-orbit:after{inset:34px;border-color:rgba(192,132,252,.18)}
+.profile-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg, #c084fc, #8b5cf6);box-shadow:0 0 18px rgba(192,132,252,.7)}
+.profile-dot.one{left:24px;top:54px;animation:orbitOne 7s linear infinite}
+.profile-dot.two{right:54px;bottom:18px;animation:orbitTwo 8.5s linear infinite}
+.profile-code{position:relative;z-index:1;padding:22px;display:grid;gap:12px;width:min(100%, 420px)}
+.code-line{height:12px;border-radius:999px;background:linear-gradient(90deg, rgba(192,132,252,.75), rgba(192,132,252,.08));position:relative;overflow:hidden}
+.code-line:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);transform:translateX(-100%);animation:shimmer 3s ease-in-out infinite}
+.code-line:nth-child(1){width:64%}.code-line:nth-child(2){width:82%}.code-line:nth-child(3){width:58%}.code-line:nth-child(4){width:88%}.code-line:nth-child(5){width:72%}.code-line:nth-child(6){width:48%}
+.profile-stats{position:absolute;left:22px;right:22px;bottom:20px;display:flex;gap:12px;flex-wrap:wrap;z-index:1}
+.stat-mini{padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(12,11,24,.62);backdrop-filter:blur(8px);min-width:110px}
+.stat-mini strong{display:block;font-size:1rem;line-height:1.1}.stat-mini span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+@keyframes scanMove{0%{transform:translateY(-180%)}100%{transform:translateY(340%)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}55%,100%{transform:translateX(120%)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes orbitOne{0%{transform:translate(0,0)}25%{transform:translate(86px,-24px)}50%{transform:translate(122px,48px)}75%{transform:translate(36px,96px)}100%{transform:translate(0,0)}}
+@keyframes orbitTwo{0%{transform:translate(0,0)}25%{transform:translate(-18px,-88px)}50%{transform:translate(-104px,-108px)}75%{transform:translate(-122px,-12px)}100%{transform:translate(0,0)}}
+@media(max-width:720px){.profile-visual{min-height:190px}.profile-code{padding:18px;width:100%}.profile-orbit{width:128px;height:128px;right:14px;top:14px}.profile-stats{position:relative;left:auto;right:auto;bottom:auto;padding:0 18px 18px}.stat-mini{flex:1 1 110px;min-width:0}}
+@media(prefers-reduced-motion:reduce){.reveal-on-scroll,.profile-visual:after,.visual-glow,.profile-dot,.code-line:after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -290,7 +324,7 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 </div>
 </div>
 <div class="about-grid">
-<div class="panel">
+<div class="panel profile-panel reveal-on-scroll">
 <h3>Perfil profissional</h3>
 <p class="muted">Tenho base em lógica de programação, desenvolvimento web e banco de dados relacionais. Já atuei em projetos acadêmicos como programador, com foco principal em desenvolvimento back-end.</p>
 <div class="stack-tags">
@@ -301,8 +335,29 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 <span class="chip">DAO</span>
 <span class="chip">GitHub</span>
 </div>
+<div class="profile-visual" aria-hidden="true">
+  <div class="visual-grid"></div>
+  <div class="visual-glow one"></div>
+  <div class="visual-glow two"></div>
+  <div class="profile-orbit"></div>
+  <div class="profile-dot one"></div>
+  <div class="profile-dot two"></div>
+  <div class="profile-code">
+    <div class="code-line"></div>
+    <div class="code-line"></div>
+    <div class="code-line"></div>
+    <div class="code-line"></div>
+    <div class="code-line"></div>
+    <div class="code-line"></div>
+  </div>
+  <div class="profile-stats">
+    <div class="stat-mini"><strong>ADS</strong><span>FACENS · 3º semestre</span></div>
+    <div class="stat-mini"><strong>2 projetos</strong><span>CicloMatch e PetsLink</span></div>
+    <div class="stat-mini"><strong>Foco</strong><span>Back-end e banco de dados</span></div>
+  </div>
 </div>
-<div class="panel">
+</div>
+<div class="panel reveal-on-scroll">
 <h3>Trajetória</h3>
 <div class="timeline">
 <div class="timeline-item">
@@ -340,7 +395,7 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 </div>
 </div>
 <div class="projects-grid">
-<article class="project-card">
+<article class="project-card reveal-on-scroll">
 <a aria-label="Abrir projeto CicloMatch" class="project-thumb" href="https://ciclomatch-landing.vercel.app/" rel="noopener noreferrer" target="_blank">
 <img alt="Tela do projeto CicloMatch" src="ciclomatch.webp"/>
 <span class="project-overlay"></span>
@@ -364,7 +419,7 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 </div>
 </div>
 </article>
-<article class="project-card">
+<article class="project-card reveal-on-scroll">
 <a aria-label="Abrir projeto PetsLink" class="project-thumb" href="https://petslink.base44.app/" rel="noopener noreferrer" target="_blank">
 <img alt="Tela do projeto PetsLink" src="petslink.webp"/>
 <span class="project-overlay"></span>
@@ -400,12 +455,12 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 </div>
 <div aria-label="Linguagens e ferramentas" class="tech-logos"><div class="tech-logo" style="--i:0"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/java/java-original.svg" width="48"/><span>Java</span></div><div class="tech-logo" style="--i:1"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/python/python-original.svg" width="48"/><span>Python</span></div><div class="tech-logo" style="--i:2"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/cplusplus/cplusplus-original.svg" width="48"/><span>C++</span></div><div class="tech-logo" style="--i:3"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/mysql/mysql-original.svg" width="48"/><span>MySQL</span></div><div class="tech-logo" style="--i:4"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/html5/html5-original.svg" width="48"/><span>HTML5</span></div><div class="tech-logo" style="--i:5"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/css3/css3-original.svg" width="48"/><span>CSS3</span></div><div class="tech-logo" style="--i:6"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/git/git-original.svg" width="48"/><span>Git</span></div><div class="tech-logo" style="--i:7"><img alt="" height="48" onerror="this.style.display='none'" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/github/github-original.svg" width="48"/><span>GitHub</span></div></div>
 <div class="tech-grid">
-<div class="tech-card"><h3>Back-end</h3><p>Java, JDBC, organização em camadas, lógica de negócio e estruturação de sistemas.</p></div>
-<div class="tech-card"><h3>Banco de dados</h3><p>SQL, MySQL e modelagem voltada a sistemas relacionais.</p></div>
-<div class="tech-card"><h3>Front-end</h3><p>HTML, CSS e construção de interfaces web responsivas.</p></div>
-<div class="tech-card"><h3>Ferramentas</h3><p>Git, GitHub, Excel e fluxo de versionamento básico.</p></div>
-<div class="tech-card"><h3>Conceitos</h3><p>POO, padrão DAO, organização em camadas e boas práticas de desenvolvimento.</p></div>
-<div class="tech-card"><h3>Outras linguagens</h3><p>Python e C++ como parte da minha formação e estudos.</p></div>
+<div class="tech-card reveal-on-scroll"><h3>Back-end</h3><p>Java, JDBC, organização em camadas, lógica de negócio e estruturação de sistemas.</p></div>
+<div class="tech-card reveal-on-scroll"><h3>Banco de dados</h3><p>SQL, MySQL e modelagem voltada a sistemas relacionais.</p></div>
+<div class="tech-card reveal-on-scroll"><h3>Front-end</h3><p>HTML, CSS e construção de interfaces web responsivas.</p></div>
+<div class="tech-card reveal-on-scroll"><h3>Ferramentas</h3><p>Git, GitHub, Excel e fluxo de versionamento básico.</p></div>
+<div class="tech-card reveal-on-scroll"><h3>Conceitos</h3><p>POO, padrão DAO, organização em camadas e boas práticas de desenvolvimento.</p></div>
+<div class="tech-card reveal-on-scroll"><h3>Outras linguagens</h3><p>Python e C++ como parte da minha formação e estudos.</p></div>
 </div>
 </div>
 </section>
@@ -419,7 +474,7 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 </div>
 </div>
 <div class="contact-grid" style="grid-template-columns:1fr">
-<div class="panel contact-box">
+<div class="panel contact-box reveal-on-scroll">
 <div class="contact-list">
 <div class="contact-item">
 <small>E-mail</small>
@@ -451,5 +506,24 @@ a:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
 <footer>
 <div class="container">© Luiz Armando Mazzi · mazzi.dev</div>
 </footer>
+<script>
+(function(){
+  const items = document.querySelectorAll('.reveal-on-scroll');
+  if(!items.length) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(el=>el.classList.add('in-view'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  },{threshold:.14, rootMargin:'0px 0px -30px 0px'});
+  items.forEach(el=>obs.observe(el));
+})();
+</script>
 </body>
 </html>
